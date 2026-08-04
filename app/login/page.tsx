@@ -3,6 +3,8 @@
 import { LogIn } from "lucide-react";
 import MobileContainer from "@/components/layout/MobileContainer";
 import { useRouter } from "next/navigation";
+import Input from "@/components/ui/Input";
+import Button from "@/components/ui/Button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -49,39 +51,11 @@ export default function LoginPage() {
           "
         >
           <form onSubmit={handleLogin} className="space-y-5">
-            <div>
-              <label className="mb-2 block text-sm font-medium">Username</label>
+            <Input label="Username" placeholder="Masukan username..." />
 
-              <input
-                type="text"
-                placeholder="Masukkan username"
-                className="
-                  w-full
-                  rounded-xl
-                  border border-gray-200
-                  px-4 py-3
-                  outline-none
-                  focus:border-primary
-                  focus:ring-2
-                  focus:ring-primary/20
-                "
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="
-                w-full
-                rounded-xl
-                bg-primary
-                py-3
-                font-medium
-                text-white
-                hover:bg-secondary
-              "
-            >
+            <Button type="submit" fullWidth>
               Login
-            </button>
+            </Button>
           </form>
         </div>
 
