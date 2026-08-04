@@ -5,12 +5,19 @@ import MobileContainer from "@/components/layout/MobileContainer";
 import { useRouter } from "next/navigation";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
+import { useState } from "react";
 
 export default function LoginPage() {
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e: React.SubmitEvent) => {
+  const handleLogin = async (e: React.SubmitEvent) => {
     e.preventDefault();
+
+    setLoading(true);
+    
+    // simulasi request API
+    await new Promise((resolve) => setTimeout(resolve, 1500));
 
     // bypass login sementara
     router.push("/dashboard");
@@ -53,7 +60,12 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} className="space-y-5">
             <Input label="Username" placeholder="Masukan username..." />
 
-            <Button type="submit" fullWidth>
+            <Button
+              type="submit"
+              fullWidth
+              loading={loading}
+              loadingText="Login..."
+            >
               Login
             </Button>
           </form>
