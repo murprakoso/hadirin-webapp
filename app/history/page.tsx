@@ -7,6 +7,7 @@ import Badge from "@/components/ui/Badge";
 import { useState } from "react";
 import { filterByDateRange } from "@/lib/date";
 import InputDate from "@/components/ui/InputDate";
+import { LogIn, LogOut } from "lucide-react";
 
 const histories = [
   {
@@ -86,8 +87,10 @@ export default function HistoryPage() {
                   <p className="font-medium">{item.date}</p>
 
                   <div className="mt-3 text-sm text-gray-500">
+                    <LogIn size={16} className="inline-block mr-1 text-success" />
                     Masuk {item.masuk}
                     <br />
+                    <LogOut size={16} className="inline-block mr-1 text-danger" />
                     Keluar {item.keluar}
                   </div>
                 </div>
