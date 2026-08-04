@@ -1,6 +1,5 @@
-import {
-  InputHTMLAttributes,
-} from "react";
+import { InputHTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
 
 
 interface InputProps
@@ -13,7 +12,7 @@ interface InputProps
 export default function Input({
   label,
   error,
-  className = "",
+  className,
   ...props
 }: InputProps) {
 
@@ -28,23 +27,16 @@ export default function Input({
 
 
       <input
-        className={`
-          w-full
-          rounded-xl
-          border
-          border-gray-200
-          px-4
-          py-3
-          outline-none
-          transition
+        className={cn(
+          "w-full rounded-xl border px-4 py-3 outline-none transition",
+          "focus:border-primary focus:ring-2 focus:ring-primary/20",
 
-          focus:border-primary
-          focus:ring-2
-          focus:ring-primary/20
+          error
+            ? "border-danger"
+            : "border-gray-200",
 
-          ${error ? "border-danger" : ""}
-          ${className}
-        `}
+          className
+        )}
         {...props}
       />
 
