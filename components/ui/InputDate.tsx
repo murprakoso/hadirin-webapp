@@ -2,7 +2,6 @@
 
 import { cn } from "@/lib/utils";
 
-
 interface InputDateProps {
   value?: string;
   onChange?: (value: string) => void;
@@ -13,7 +12,6 @@ interface InputDateProps {
   max?: string;
 }
 
-
 export default function InputDate({
   value = "",
   onChange,
@@ -23,16 +21,9 @@ export default function InputDate({
   min,
   max,
 }: InputDateProps) {
-
   return (
     <div className="space-y-1">
-
-      {label && (
-        <label className="text-xs text-gray-500">
-          {label}
-        </label>
-      )}
-
+      {label && <label className="text-xs text-gray-500">{label}</label>}
 
       <input
         type="date"
@@ -40,13 +31,13 @@ export default function InputDate({
         min={min}
         max={max}
         disabled={disabled}
-        onChange={(e) =>
-          onChange?.(e.target.value)
-        }
+        onChange={(e) => onChange?.(e.target.value)}
         className={cn(
           `
           h-10
           w-full
+          min-w-0
+          appearance-none
           rounded-lg
           border
           border-gray-200
@@ -64,10 +55,9 @@ export default function InputDate({
           disabled:cursor-not-allowed
           disabled:bg-gray-100
           `,
-          className
+          className,
         )}
       />
-
     </div>
   );
 }

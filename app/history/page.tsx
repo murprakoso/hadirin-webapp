@@ -50,18 +50,18 @@ export default function HistoryPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-[1fr_auto_1fr] gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
               <InputDate
-                // label="Mulai"
+                label="Mulai"
                 value={startDate}
                 onChange={setStartDate}
               />
-              <span className="self-center text-gray-400">-</span>
-              <InputDate
-                // label="Sampai"
-                value={endDate}
-                onChange={setEndDate}
-              />
+
+              <span className="hidden pb-2 text-center text-gray-400 sm:block">
+                -
+              </span>
+
+              <InputDate label="Sampai" value={endDate} onChange={setEndDate} />
             </div>
 
             {(startDate || endDate) && (
@@ -87,10 +87,16 @@ export default function HistoryPage() {
                   <p className="font-medium">{item.date}</p>
 
                   <div className="mt-3 text-sm text-gray-500">
-                    <LogIn size={16} className="inline-block mr-1 text-success" />
+                    <LogIn
+                      size={16}
+                      className="inline-block mr-1 text-success"
+                    />
                     Masuk {item.masuk}
                     <br />
-                    <LogOut size={16} className="inline-block mr-1 text-danger" />
+                    <LogOut
+                      size={16}
+                      className="inline-block mr-1 text-danger"
+                    />
                     Keluar {item.keluar}
                   </div>
                 </div>
