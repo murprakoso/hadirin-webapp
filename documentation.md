@@ -10,20 +10,20 @@
 - [x] Sheet Attendance
 - [x] Apps Script
 - [x] Web App
-- [ ] Test login API
+- [x] Test login API
 
 ## Tahap 2 — Next.js API Client
-- [ ] `lib/api.ts`
-- [ ] Environment variable
-- [ ] `login()`
-- [ ] Error handling
+- [x] `lib/api.ts`
+- [x] Environment variable
+- [x] `login()`
+- [x] Error handling
 
 ## Tahap 3 — Login
-- [ ] Input username
-- [ ] Submit login
-- [ ] Validasi username
-- [ ] Simpan session user
-- [ ] Redirect `/dashboard`
+- [x] Input username
+- [x] Submit login
+- [x] Validasi username
+- [x] Simpan session user
+- [x] Redirect `/dashboard`
 
 ## Tahap 4 — Attendance
 - [ ] Cek status hari ini
@@ -41,6 +41,6 @@
 - [ ] Hubungkan `InputDate` yang sudah dibuat
 
 ## Tahap 6 — Logout
-- [ ] Hapus session
-- [ ] Redirect `/login`
+- [x] Hapus session
+- [x] Redirect `/login`
 
