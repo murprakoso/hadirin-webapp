@@ -2,24 +2,20 @@
 
 import { cn } from "@/lib/utils";
 
-interface InputDateProps {
-  value?: string;
-  onChange?: (value: string) => void;
+interface InputDateProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "type" | "onChange"
+> {
   label?: string;
-  className?: string;
-  disabled?: boolean;
-  min?: string;
-  max?: string;
+  onChange?: (value: string) => void;
 }
 
 export default function InputDate({
+  label,
   value = "",
   onChange,
-  label,
   className,
-  disabled,
-  min,
-  max,
+  ...props
 }: InputDateProps) {
   return (
     <div className="space-y-1">
@@ -28,9 +24,6 @@ export default function InputDate({
       <input
         type="date"
         value={value}
-        min={min}
-        max={max}
-        disabled={disabled}
         onChange={(e) => onChange?.(e.target.value)}
         className={cn(
           `
@@ -57,6 +50,7 @@ export default function InputDate({
           `,
           className,
         )}
+        {...props}
       />
     </div>
   );
