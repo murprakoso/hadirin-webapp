@@ -16,7 +16,7 @@ export default async function DashboardPage() {
   return (
     <MobileContainer>
       <div className="min-h-screen pb-24">
-        <Header name="Eko" />
+        <Header name={user?.name ?? "User"} />
 
         <main className="space-y-5">
           <LiveClock />

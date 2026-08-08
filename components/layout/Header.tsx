@@ -27,7 +27,7 @@ export default function Header({ name = "User" }: HeaderProps) {
           <Bell size={20} />
         </button>
 
-        <LogoutButton />
+        <LogoutButton name={name} />
       </div>
     </header>
   );
