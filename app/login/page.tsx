@@ -9,18 +9,63 @@ import { useState } from "react";
 
 export default function LoginPage() {
   const router = useRouter();
+
+  const [username, setUsername] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleLogin = async (e: React.SubmitEvent) => {
     e.preventDefault();
 
-    setLoading(true);
-    
-    // simulasi request API
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    console.log("handleLogin", username);
+    setError("");
 
-    // bypass login sementara
-    router.push("/dashboard");
+    // setLoading(true);
+
+    // // simulasi request API
+    // await new Promise((resolve) => setTimeout(resolve, 1500));
+
+    // // bypass login sementara
+    // router.push("/daihboard");
+
+    if (!username.trim()) {
+      setError("Username wajib diisi");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify({
+          username: username.trim(),
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        setError(result.message || "Login gagal");
+
+        return;
+      }
+
+      router.push("/dashboard");
+
+      router.refresh();
+    } catch (error) {
+      console.error(error);
+
+      setError("Tidak dapat terhubung ke server");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -58,13 +103,22 @@ export default function LoginPage() {
           "
         >
           <form onSubmit={handleLogin} className="space-y-5">
-            <Input label="Username" placeholder="Masukan username..." />
+            <Input
+              label="Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              autoComplete="username"
+              disabled={loading}
+              placeholder="Masukan username..."
+            />
+
+            {error && <p className="text-sm text-red-600">{error}</p>}
 
             <Button
               type="submit"
               fullWidth
               loading={loading}
-              loadingText="Login..."
+              loadingText="Memproses..."
             >
               Login
             </Button>

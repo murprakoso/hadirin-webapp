@@ -3,8 +3,16 @@ import BottomNavigation from "@/components/layout/BottomNavigation";
 import Header from "@/components/layout/Header";
 import MobileContainer from "@/components/layout/MobileContainer";
 import LiveClock from "@/components/shared/LiveClock";
+import { getCurrentUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
   return (
     <MobileContainer>
       <div className="min-h-screen pb-24">
