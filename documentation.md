@@ -26,13 +26,13 @@
 - [x] Redirect `/dashboard`
 
 ## Tahap 4 — Attendance
-- [ ] Cek status hari ini
-- [ ] Tombol Absen Masuk
-- [ ] Simpan jam masuk
-- [ ] Tombol Absen Keluar
-- [ ] Simpan jam keluar
-- [ ] Cegah absen masuk dua kali
-- [ ] Cegah absen keluar sebelum masuk
+- [x] Cek status hari ini
+- [x] Tombol Absen Masuk
+- [x] Simpan jam masuk
+- [x] Tombol Absen Keluar
+- [x] Simpan jam keluar
+- [x] Cegah absen masuk dua kali
+- [x] Cegah absen keluar sebelum masuk
 
 ## Tahap 5 — History
 - [ ] Ambil data Attendance
