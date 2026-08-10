@@ -13,6 +13,22 @@ interface ApiResponse<T> {
   data?: T;
 }
 
+/**
+ * History absensi interface
+ * @property {string | number} id - ID absensi
+ * @property {string} date - Tanggal absensi
+ * @property {string | null} masuk - Waktu absen masuk
+ * @property {string | null} keluar - Waktu absen keluar
+ * @property {string | null} status - Status absensi (Hadir, Sakit, Izin, Alpha)
+ */
+export interface AttendanceHistory {
+  id: string | number;
+  date: string;
+  masuk: string | null;
+  keluar: string | null;
+  status: string | null;
+}
+
 export async function getAttendanceStatus() {
   const response = await fetch("/api/attendance/status", {
     method: "GET",
@@ -54,4 +70,45 @@ export async function checkOut() {
   }
 
   return result;
+}
+
+export async function getAttendanceHistory(
+  startDate?: string,
+  endDate?: string,
+): Promise<AttendanceHistory[]> {
+  const params = new URLSearchParams();
+
+  if (startDate) {
+    params.set("startDate", startDate);
+  }
+
+  if (endDate) {
+    params.set("endDate", endDate);
+  }
+
+  const query = params.toString();
+
+  const response = await fetch(
+    `/api/attendance/history${query ? `?${query}` : ""}`,
+    {
+      method: "GET",
+      cache: "no-store",
+    },
+  );
+
+  const result = await response.json();
+
+  console.log("History API response:", {
+    status: response.status,
+    ok: response.ok,
+    result,
+  });
+
+  if (!response.ok || !result.success) {
+    throw new Error(
+      result.message ?? `Gagal mengambil history absensi (${response.status})`,
+    );
+  }
+
+  return result.data ?? [];
 }
