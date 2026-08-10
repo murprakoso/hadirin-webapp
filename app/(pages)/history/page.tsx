@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LogIn, LogOut, LoaderCircle } from "lucide-react";
+import {
+  LogIn,
+  LogOut,
+  LoaderCircle,
+  ChevronUp,
+  ChevronDown,
+} from "lucide-react";
 
 import MobileContainer from "@/components/layout/MobileContainer";
 import Header from "@/components/layout/Header";
@@ -12,6 +18,7 @@ import InputDate from "@/components/ui/InputDate";
 
 import { getAttendanceHistory, type AttendanceHistory } from "@/lib/attendance";
 import { formatWorkDuration } from "@/lib/date";
+import Button from "@/components/ui/Button";
 
 export default function HistoryPage() {
   const [startDate, setStartDate] = useState("");
@@ -117,6 +124,13 @@ export default function HistoryPage() {
     return time;
   };
 
+  const [filterOpen, setFilterOpen] = useState(false);
+  // const resetFilter = () => {
+  //   setStartDate("");
+  //   setEndDate("");
+  // };
+  const hasFilter = Boolean(startDate || endDate);
+
   return (
     <MobileContainer>
       {/* <div className="min-h-screen pb-24"> */}
@@ -128,93 +142,99 @@ export default function HistoryPage() {
 
         {/* Filter */}
         <div className="shrink-0 pb-4">
+          {" "}
           <Card>
-            <div className="space-y-4">
+            {" "}
+            {/* Filter Header */}{" "}
+            <button
+              type="button"
+              onClick={() => setFilterOpen((prev) => !prev)}
+              className=" flex w-full items-center justify-between text-left "
+            >
+              {" "}
               <div>
-                <h2 className="text-sm font-semibold">Filter Periode</h2>
-
+                {" "}
+                <div className="flex items-center gap-2">
+                  {" "}
+                  <h2 className="text-sm font-semibold">
+                    {" "}
+                    Filter Periode{" "}
+                  </h2>{" "}
+                  {hasFilter && (
+                    <span className=" rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary ">
+                      {" "}
+                      Aktif{" "}
+                    </span>
+                  )}{" "}
+                </div>{" "}
+                {!filterOpen && (
+                  <p className="mt-1 text-xs text-gray-500">
+                    {" "}
+                    {hasFilter
+                      ? `${startDate || "..."} - ${endDate || "..."}`
+                      : "Pilih rentang tanggal absensi"}{" "}
+                  </p>
+                )}{" "}
+              </div>{" "}
+              {filterOpen ? (
+                <ChevronUp size={18} className="text-gray-400" />
+              ) : (
+                <ChevronDown size={18} className="text-gray-400" />
+              )}{" "}
+            </button>{" "}
+            {/* Filter Content */}{" "}
+            {filterOpen && (
+              <div className="mt-4 space-y-4">
+                {" "}
                 <p className="text-xs text-gray-500">
-                  Pilih rentang tanggal absensi
-                </p>
+                  {" "}
+                  Pilih rentang tanggal absensi{" "}
+                </p>{" "}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
+                  {" "}
+                  <InputDate
+                    label="Mulai"
+                    value={startDate}
+                    onChange={setStartDate}
+                  />{" "}
+                  <span className="hidden pb-2 text-center text-gray-400 sm:block">
+                    {" "}
+                    -{" "}
+                  </span>{" "}
+                  <InputDate
+                    label="Sampai"
+                    value={endDate}
+                    onChange={setEndDate}
+                  />{" "}
+                </div>{" "}
+                {hasFilter && (
+                  <div className="grid grid-cols-2 gap-3">
+                    <Button
+                      type="button"
+                      variant="primary"
+                      fullWidth
+                      onClick={handleFilter}
+                      className="text-sm font-medium px-4 py-2"
+                      loading={loading}
+                      loadingText="Memuat..."
+                    >
+                      Terapkan
+                    </Button>
+
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      fullWidth
+                      onClick={resetFilter}
+                      className="text-sm font-medium px-4 py-2 bg-amber-50 text-amber-700 hover:bg-amber-100"
+                    >
+                      Reset
+                    </Button>
+                  </div>
+                )}{" "}
               </div>
-
-              <div
-                className="
-                grid
-                grid-cols-1
-                gap-3
-                sm:grid-cols-[1fr_auto_1fr]
-                sm:items-end
-              "
-              >
-                <InputDate
-                  label="Mulai"
-                  value={startDate}
-                  onChange={setStartDate}
-                  max={endDate || undefined}
-                />
-
-                <span
-                  className="
-                  hidden
-                  pb-2
-                  text-center
-                  text-gray-400
-                  sm:block
-                "
-                >
-                  -
-                </span>
-
-                <InputDate
-                  label="Sampai"
-                  value={endDate}
-                  onChange={setEndDate}
-                  min={startDate || undefined}
-                />
-              </div>
-
-              {/* Filter buttons */}
-              <div className="flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={handleFilter}
-                  disabled={loading}
-                  className="
-                  rounded-lg
-                  bg-primary
-                  px-4
-                  py-2
-                  text-sm
-                  font-medium
-                  text-white
-                  transition
-                  hover:opacity-90
-                  disabled:cursor-not-allowed
-                  disabled:opacity-50
-                "
-                >
-                  Terapkan
-                </button>
-
-                {(startDate || endDate) && (
-                  <button
-                    type="button"
-                    onClick={resetFilter}
-                    disabled={loading}
-                    className="
-                    text-sm
-                    font-medium
-                    text-primary
-                    disabled:opacity-50
-                  "
-                  >
-                    Reset filter
-                  </button>
-                )}
-              </div>
-            </div>
-          </Card>
+            )}{" "}
+          </Card>{" "}
         </div>
 
         {/* Error */}
