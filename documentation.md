@@ -35,12 +35,18 @@
 - [x] Cegah absen keluar sebelum masuk
 
 ## Tahap 5 — History
-- [ ] Ambil data Attendance
-- [ ] Filter tanggal
-- [ ] Tampilkan history
-- [ ] Hubungkan `InputDate` yang sudah dibuat
+- [x] Ambil data Attendance
+- [x] Filter tanggal
+- [x] Tampilkan history
+- [x] Hubungkan `InputDate` yang sudah dibuat
 
 ## Tahap 6 — Logout
 - [x] Hapus session
 - [x] Redirect `/login`
+
+## Tahap 7 — Refactor
+- [ ] Menambahkan durasi kerja pada setiap history.
+- [ ] Improve history hanya list absensi card yang dapat di scroll
+- [ ] Improve history dengan lazy load ketika data banyak
+- [ ] Fungsionalitas halaman profil
 

@@ -11,6 +11,7 @@ import Badge from "@/components/ui/Badge";
 import InputDate from "@/components/ui/InputDate";
 
 import { getAttendanceHistory, type AttendanceHistory } from "@/lib/attendance";
+import { formatWorkDuration } from "@/lib/date";
 
 export default function HistoryPage() {
   const [startDate, setStartDate] = useState("");
@@ -266,40 +267,30 @@ export default function HistoryPage() {
             histories.map((item) => (
               <Card key={item.id}>
                 <div className="flex justify-between gap-4">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-medium">{formatDate(item.date)}</p>
 
-                    <div
-                      className="
-                        mt-3
-                        space-y-1
-                        text-sm
-                        text-gray-500
-                      "
-                    >
+                    <div className="mt-3 space-y-1 text-sm text-gray-500">
                       <div className="flex items-center">
-                        <LogIn
-                          size={16}
-                          className="
-                            mr-1.5
-                            text-success
-                          "
-                        />
+                        <LogIn size={16} className="mr-1.5 text-success" />
 
                         <span>Masuk {formatTime(item.masuk)}</span>
                       </div>
 
                       <div className="flex items-center">
-                        <LogOut
-                          size={16}
-                          className="
-                            mr-1.5
-                            text-danger
-                          "
-                        />
+                        <LogOut size={16} className="mr-1.5 text-danger" />
 
                         <span>Keluar {formatTime(item.keluar)}</span>
                       </div>
+                    </div>
+
+                    {/* Durasi */}
+                    <div className="mt-3">
+                      <p className="text-xs text-gray-400">Durasi kerja</p>
+
+                      <p className="text-sm font-semibold text-text">
+                        {formatWorkDuration(item.masuk, item.keluar)}
+                      </p>
                     </div>
                   </div>
 
