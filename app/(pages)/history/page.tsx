@@ -119,63 +119,68 @@ export default function HistoryPage() {
 
   return (
     <MobileContainer>
-      <div className="min-h-screen pb-24">
-        <Header name="Riwayat Absensi" />
+      {/* <div className="min-h-screen pb-24"> */}
+      <div className="flex h-screen flex-col">
+        {/* Header */}
+        <div className="shrink-0">
+          <Header name="Riwayat Absensi" />
+        </div>
 
         {/* Filter */}
-        <Card>
-          <div className="space-y-4">
-            <div>
-              <h2 className="text-sm font-semibold">Filter Periode</h2>
+        <div className="shrink-0 pb-4">
+          <Card>
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-sm font-semibold">Filter Periode</h2>
 
-              <p className="text-xs text-gray-500">
-                Pilih rentang tanggal absensi
-              </p>
-            </div>
+                <p className="text-xs text-gray-500">
+                  Pilih rentang tanggal absensi
+                </p>
+              </div>
 
-            <div
-              className="
+              <div
+                className="
                 grid
                 grid-cols-1
                 gap-3
                 sm:grid-cols-[1fr_auto_1fr]
                 sm:items-end
               "
-            >
-              <InputDate
-                label="Mulai"
-                value={startDate}
-                onChange={setStartDate}
-                max={endDate || undefined}
-              />
+              >
+                <InputDate
+                  label="Mulai"
+                  value={startDate}
+                  onChange={setStartDate}
+                  max={endDate || undefined}
+                />
 
-              <span
-                className="
+                <span
+                  className="
                   hidden
                   pb-2
                   text-center
                   text-gray-400
                   sm:block
                 "
-              >
-                -
-              </span>
+                >
+                  -
+                </span>
 
-              <InputDate
-                label="Sampai"
-                value={endDate}
-                onChange={setEndDate}
-                min={startDate || undefined}
-              />
-            </div>
+                <InputDate
+                  label="Sampai"
+                  value={endDate}
+                  onChange={setEndDate}
+                  min={startDate || undefined}
+                />
+              </div>
 
-            {/* Filter buttons */}
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={handleFilter}
-                disabled={loading}
-                className="
+              {/* Filter buttons */}
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={handleFilter}
+                  disabled={loading}
+                  className="
                   rounded-lg
                   bg-primary
                   px-4
@@ -188,28 +193,29 @@ export default function HistoryPage() {
                   disabled:cursor-not-allowed
                   disabled:opacity-50
                 "
-              >
-                Terapkan
-              </button>
+                >
+                  Terapkan
+                </button>
 
-              {(startDate || endDate) && (
-                <button
-                  type="button"
-                  onClick={resetFilter}
-                  disabled={loading}
-                  className="
+                {(startDate || endDate) && (
+                  <button
+                    type="button"
+                    onClick={resetFilter}
+                    disabled={loading}
+                    className="
                     text-sm
                     font-medium
                     text-primary
                     disabled:opacity-50
                   "
-                >
-                  Reset filter
-                </button>
-              )}
+                  >
+                    Reset filter
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </div>
 
         {/* Error */}
         {error && (
@@ -229,76 +235,80 @@ export default function HistoryPage() {
         )}
 
         {/* History */}
-        <div className="mt-5 space-y-4">
-          {loading ? (
-            <Card>
-              <div
-                className="
+        <div className="min-h-0 flex-1 overflow-y-auto pb-10 mb-20">
+          <div className="mt-5 pr-1 space-y-4">
+            {loading ? (
+              <Card>
+                <div
+                  className="
                   flex
                   items-center
                   justify-center
                   py-6
                 "
-              >
-                <LoaderCircle
-                  size={22}
-                  className="
+                >
+                  <LoaderCircle
+                    size={22}
+                    className="
                     animate-spin
                     text-primary
                   "
-                />
+                  />
 
-                <span className="ml-2 text-sm text-gray-500">
-                  Memuat riwayat...
-                </span>
-              </div>
-            </Card>
-          ) : histories.length === 0 ? (
-            <Card>
-              <div className="py-6 text-center">
-                <p className="text-sm font-medium">Belum ada riwayat absensi</p>
-
-                <p className="mt-1 text-xs text-gray-500">
-                  Tidak ditemukan data pada periode yang dipilih.
-                </p>
-              </div>
-            </Card>
-          ) : (
-            histories.map((item) => (
-              <Card key={item.id}>
-                <div className="flex justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="font-medium">{formatDate(item.date)}</p>
-
-                    <div className="mt-3 space-y-1 text-sm text-gray-500">
-                      <div className="flex items-center">
-                        <LogIn size={16} className="mr-1.5 text-success" />
-
-                        <span>Masuk {formatTime(item.masuk)}</span>
-                      </div>
-
-                      <div className="flex items-center">
-                        <LogOut size={16} className="mr-1.5 text-danger" />
-
-                        <span>Keluar {formatTime(item.keluar)}</span>
-                      </div>
-                    </div>
-
-                    {/* Durasi */}
-                    <div className="mt-3">
-                      <p className="text-xs text-gray-400">Durasi kerja</p>
-
-                      <p className="text-sm font-semibold text-text">
-                        {formatWorkDuration(item.masuk, item.keluar)}
-                      </p>
-                    </div>
-                  </div>
-
-                  <Badge variant="success">{item.status ?? "Hadir"}</Badge>
+                  <span className="ml-2 text-sm text-gray-500">
+                    Memuat riwayat...
+                  </span>
                 </div>
               </Card>
-            ))
-          )}
+            ) : histories.length === 0 ? (
+              <Card>
+                <div className="py-6 text-center">
+                  <p className="text-sm font-medium">
+                    Belum ada riwayat absensi
+                  </p>
+
+                  <p className="mt-1 text-xs text-gray-500">
+                    Tidak ditemukan data pada periode yang dipilih.
+                  </p>
+                </div>
+              </Card>
+            ) : (
+              histories.map((item) => (
+                <Card key={item.id}>
+                  <div className="flex justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="font-medium">{formatDate(item.date)}</p>
+
+                      <div className="mt-3 space-y-1 text-sm text-gray-500">
+                        <div className="flex items-center">
+                          <LogIn size={16} className="mr-1.5 text-success" />
+
+                          <span>Masuk {formatTime(item.masuk)}</span>
+                        </div>
+
+                        <div className="flex items-center">
+                          <LogOut size={16} className="mr-1.5 text-danger" />
+
+                          <span>Keluar {formatTime(item.keluar)}</span>
+                        </div>
+                      </div>
+
+                      {/* Durasi */}
+                      <div className="mt-3">
+                        <p className="text-xs text-gray-400">Durasi kerja</p>
+
+                        <p className="text-sm font-semibold text-text">
+                          {formatWorkDuration(item.masuk, item.keluar)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Badge variant="success">{item.status ?? "Hadir"}</Badge>
+                  </div>
+                </Card>
+              ))
+            )}
+          </div>
         </div>
 
         <BottomNavigation />
