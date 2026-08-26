@@ -32,12 +32,24 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Ambil filter tanggal
+    // Ambil query parameter
     const searchParams = request.nextUrl.searchParams;
 
     const startDate = searchParams.get("startDate");
 
     const endDate = searchParams.get("endDate");
+
+    const page = Number(searchParams.get("page") ?? "1");
+
+    const limit = Number(searchParams.get("limit") ?? "20");
+
+    // Validasi pagination
+    const safePage = Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1;
+
+    const safeLimit =
+      Number.isFinite(limit) && limit >= 1 && limit <= 100
+        ? Math.floor(limit)
+        : 20;
 
     // Payload ke Google Apps Script
     const payload = {
@@ -45,6 +57,8 @@ export async function GET(request: NextRequest) {
       username: session.username,
       startDate,
       endDate,
+      page: safePage,
+      limit: safeLimit,
     };
 
     console.log("Attendance history request:", payload);
@@ -93,7 +107,6 @@ export async function GET(request: NextRequest) {
           success: false,
           message: result.message ?? "Gagal mengambil history absensi",
 
-          // Untuk debugging sementara
           debug: {
             status: response.status,
             action: payload.action,
@@ -108,7 +121,16 @@ export async function GET(request: NextRequest) {
     // Response berhasil
     return NextResponse.json({
       success: true,
+
       data: result.data ?? [],
+
+      page: result.page ?? safePage,
+
+      limit: result.limit ?? safeLimit,
+
+      hasMore: result.hasMore ?? false,
+
+      total: result.total ?? 0,
     });
   } catch (error) {
     console.error("Attendance history error:", error);
